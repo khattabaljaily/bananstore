@@ -2828,6 +2828,35 @@ textarea:focus {
   color: var(--color-secondary);
 }
 
+.site-footer__partner {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.site-footer__partner-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.site-footer__partner-logo {
+  height: 64px;
+  width: auto;
+}
+
+.site-footer__partner-name {
+  color: #fff;
+  font-weight: 700;
+}
+
 .site-footer__bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 22px;
