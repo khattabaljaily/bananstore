@@ -18,7 +18,7 @@ User = get_user_model()
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
-        fields = ('name', 'category', 'description', 'price', 'warranty_months', 'is_active', 'is_featured')
+        fields = ('name', 'category', 'description', 'price', 'condition', 'warranty_days', 'is_active', 'is_featured')
         widgets = {'description': forms.Textarea(attrs={'rows': 4})}
 
     def clean_name(self):
@@ -65,7 +65,10 @@ VariantFormSet = forms.inlineformset_factory(
 class CategoryForm(forms.ModelForm):
     class Meta:
         model = Category
-        fields = ('name', 'description', 'image')
+        fields = ('name', 'description', 'icon')
+        widgets = {
+            'icon': forms.TextInput(attrs={'placeholder': 'e.g. shopping-bag'}),
+        }
 
     def clean_name(self):
         name = self.cleaned_data['name']

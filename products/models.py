@@ -40,7 +40,10 @@ class Category(models.Model):
     name = models.CharField(max_length=120, unique=True)
     slug = models.SlugField(max_length=140, unique=True, blank=True)
     description = models.TextField(blank=True)
-    image = models.ImageField(upload_to='categories/', blank=True, null=True)
+    icon = models.CharField(
+        max_length=50, blank=True,
+        help_text='Font Awesome icon name, e.g. "shopping-bag" for the fa-shopping-bag icon.',
+    )
 
     class Meta:
         verbose_name_plural = 'Categories'
@@ -52,8 +55,6 @@ class Category(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
-        if self.image and isinstance(self.image.file, UploadedFile):
-            self.image = optimize_product_image(self.image)
         super().save(*args, **kwargs)
 
     def get_absolute_url(self):
@@ -61,14 +62,20 @@ class Category(models.Model):
 
 
 class Product(models.Model):
+    class Condition(models.TextChoices):
+        NEW = 'new', 'New'
+        USED = 'used', 'Used'
+
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='products')
     name = models.CharField(max_length=200)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    warranty_months = models.PositiveIntegerField(
+    condition = models.CharField(max_length=10, choices=Condition.choices, default=Condition.NEW)
+    warranty_days = models.PositiveIntegerField(
         null=True, blank=True,
-        help_text="Warranty period in months. Leave blank if this product carries no warranty.",
+        help_text="Warranty period in days. Leave blank if this product carries no warranty. "
+                   "For used products, warranty is typically short (7-30 days).",
     )
     is_active = models.BooleanField(default=True)
     is_featured = models.BooleanField(default=False, help_text="Show a 'Bestseller' badge on this product.")
@@ -96,6 +103,10 @@ class Product(models.Model):
     @property
     def is_new(self):
         return timezone.now() - self.created_at < timedelta(days=NEW_BADGE_DAYS)
+
+    @property
+    def is_used(self):
+        return self.condition == self.Condition.USED
 
     @property
     def total_stock(self):

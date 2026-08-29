@@ -1,4 +1,4 @@
-/* E LINK Service Worker — app-shell only, no data caching */
+/* Banan Store Service Worker — app-shell only, no data caching */
 const CACHE = 'elink-shell-v1';
 const SHELL = [
   '/static/css/style.css',

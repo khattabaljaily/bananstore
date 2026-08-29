@@ -1,3 +1,4 @@
+from .analytics import VisitorAnalyticsView
 from .banners import BannerCreateView, BannerDeleteView, BannerListView, BannerUpdateView
 from .categories import CategoryCreateView, CategoryDeleteView, CategoryListView, CategoryUpdateView
 from .coupons import CouponCreateView, CouponDeleteView, CouponListView, CouponUpdateView
@@ -11,15 +12,17 @@ from .employees import (
 )
 from .home import DashboardHomeView
 from .marketing import MarketingEmailView
-from .orders import OrderDeleteView, OrderDetailView, OrderListView
+from .orders import OrderBillView, OrderDeleteView, OrderDetailView, OrderListView
 from .products import ProductDeleteView, ProductFormView, ProductListView
 from .reports import ReportsExportView, ReportsView
 from .returns import ReturnRequestCreateView, ReturnRequestDetailView, ReturnRequestListView
 from .reviews import ReviewDetailView, ReviewListView
 from .settings import SiteSettingsView
+from .stock_value import StockValueReportView
 
 __all__ = [
     'DashboardHomeView',
+    'VisitorAnalyticsView',
     'ProductListView', 'ProductFormView', 'ProductDeleteView',
     'CategoryListView', 'CategoryCreateView', 'CategoryUpdateView', 'CategoryDeleteView',
     'OrderListView', 'OrderDetailView', 'OrderDeleteView',
@@ -27,6 +30,7 @@ __all__ = [
     'EmployeeListView', 'EmployeeCreateView', 'EmployeeUpdateView', 'EmployeeToggleActiveView', 'EmployeeSetPasswordView',
     'ReportsView', 'ReportsExportView',
     'SiteSettingsView',
+    'StockValueReportView',
     'CustomerListView', 'CustomerDetailView',
     'BannerListView', 'BannerCreateView', 'BannerUpdateView', 'BannerDeleteView',
     'CouponListView', 'CouponCreateView', 'CouponUpdateView', 'CouponDeleteView',
