@@ -13,7 +13,7 @@ with open(BASE_DIR / 'secrets.json') as secrets_file:
 SECRET_KEY = secrets['SECRET_KEY']
 DEBUG = secrets['DEBUG']
 ALLOWED_HOSTS = secrets['ALLOWED_HOSTS']
-SITE_URL = secrets.get('SITE_URL', 'https://elinkonline.com')
+SITE_URL = secrets.get('SITE_URL', 'https://bananstore.online')
 
 MYFATOORAH_API_KEY = secrets['MYFATOORAH']['API_KEY']
 MYFATOORAH_BASE_URL = secrets['MYFATOORAH']['BASE_URL']
@@ -188,7 +188,7 @@ LOGIN_REDIRECT_URL = 'products:list'
 LOGOUT_REDIRECT_URL = 'products:list'
 
 
-# Email (Namecheap Private Email — mailboxes: noreply@, support@, info@elinkonline.com)
+# Email (Namecheap Private Email — mailboxes: info@, support@banantechnology.com)
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'mail.privateemail.com'
@@ -197,8 +197,8 @@ EMAIL_USE_TLS = True
 EMAIL_TIMEOUT = 10
 EMAIL_HOST_USER = secrets['EMAIL']['HOST_USER']
 EMAIL_HOST_PASSWORD = secrets['EMAIL']['HOST_PASSWORD']
-DEFAULT_FROM_EMAIL = 'Banan Store <noreply@elinkonline.com>'
-SERVER_EMAIL = 'noreply@elinkonline.com'
+DEFAULT_FROM_EMAIL = 'Banan Store <info@banantechnology.com>'
+SERVER_EMAIL = 'info@banantechnology.com'
 
 ADMINS = [('Khattab', 'khattabaljaily@gmail.com')]
 MANAGERS = ADMINS
