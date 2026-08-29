@@ -4,14 +4,14 @@
 
 {% block ribbon %}
 <tr>
-  <td style="background-color:#0fb07e; padding:12px 40px; text-align:center;">
-    <span style="font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:#ffffff;">&#10003; Order Confirmed</span>
+  <td style="background-color:#f6a803; padding:12px 40px; text-align:center;">
+    <span style="font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:#0d0d0d;">&#10003; Order Confirmed</span>
   </td>
 </tr>
 {% endblock %}
 
 {% block content %}
-<p style="margin:0 0 4px; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:800; font-size:22px; color:#06283d;">Thanks, {{ order.full_name }}!</p>
+<p style="margin:0 0 4px; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:800; font-size:22px; color:#0d0d0d;">Thanks, {{ order.full_name }}!</p>
 <p style="margin:0 0 24px; color:#62787a;">Your order has been received and is being prepared.</p>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
@@ -40,12 +40,12 @@
   </tr>
   {% endfor %}
   <tr>
-    <td colspan="2" style="padding:14px 0 0; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; font-size:16px; color:#06283d;">Total</td>
-    <td align="right" style="padding:14px 0 0; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; font-size:16px; color:#0fb07e;">QAR {{ order.total|floatformat:2 }}</td>
+    <td colspan="2" style="padding:14px 0 0; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; font-size:16px; color:#0d0d0d;">Total</td>
+    <td align="right" style="padding:14px 0 0; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; font-size:16px; color:#f6a803;">QAR {{ order.total|floatformat:2 }}</td>
   </tr>
 </table>
 
-<p style="margin:0 0 6px; font-weight:600; color:#06283d;">Shipping to</p>
+<p style="margin:0 0 6px; font-weight:600; color:#0d0d0d;">Shipping to</p>
 <p style="margin:0 0 24px; color:#62787a;">
   {{ order.full_name }}<br>
   {{ order.address }}, {{ order.city }}<br>
@@ -54,8 +54,8 @@
 
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto;">
   <tr>
-    <td style="border-radius:8px; background-color:#0fb07e;">
-      <a href="{{ order_url }}" style="display:inline-block; padding:12px 28px; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; font-size:14px; color:#ffffff; text-decoration:none;">View your order</a>
+    <td style="border-radius:8px; background-color:#f6a803;">
+      <a href="{{ order_url }}" style="display:inline-block; padding:12px 28px; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; font-size:14px; color:#0d0d0d; text-decoration:none;">View your order</a>
     </td>
   </tr>
 </table>

@@ -193,7 +193,7 @@ EMAIL_USE_TLS = True
 EMAIL_TIMEOUT = 10
 EMAIL_HOST_USER = secrets['EMAIL']['HOST_USER']
 EMAIL_HOST_PASSWORD = secrets['EMAIL']['HOST_PASSWORD']
-DEFAULT_FROM_EMAIL = 'E LINK <noreply@elinkonline.com>'
+DEFAULT_FROM_EMAIL = 'Banan Store <noreply@elinkonline.com>'
 SERVER_EMAIL = 'noreply@elinkonline.com'
 
 ADMINS = [('Khattab', 'khattabaljaily@gmail.com')]

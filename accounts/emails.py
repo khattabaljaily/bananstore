@@ -8,7 +8,7 @@ from django.template.loader import render_to_string
 
 logger = logging.getLogger(__name__)
 
-LOGO_PATH = settings.BASE_DIR / 'static' / 'img' / 'logo' / '765824.png'
+LOGO_PATH = settings.BASE_DIR / 'static' / 'img' / 'logo' / 'banan_icon.png'
 LOGO_CID = 'elink-logo'
 
 try:
@@ -50,7 +50,7 @@ def _send(template_prefix, subject, to_email, context):
 def send_password_reset(user, reset_url):
     _send(
         'password_reset',
-        subject='Reset your password — E LINK',
+        subject='Reset your password — Banan Store',
         to_email=user.email,
         context={'user': user, 'reset_url': reset_url},
     )
@@ -59,7 +59,7 @@ def send_password_reset(user, reset_url):
 def send_email_verification(user, verify_url):
     _send(
         'verify_email',
-        subject='Verify your email — E LINK',
+        subject='Verify your email — Banan Store',
         to_email=user.email,
         context={'user': user, 'verify_url': verify_url},
     )

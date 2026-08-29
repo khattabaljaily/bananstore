@@ -9,7 +9,7 @@ from django.urls import reverse
 
 logger = logging.getLogger(__name__)
 
-LOGO_PATH = settings.BASE_DIR / 'static' / 'img' / 'logo' / '765824.png'
+LOGO_PATH = settings.BASE_DIR / 'static' / 'img' / 'logo' / 'banan_icon.png'
 LOGO_CID = 'elink-logo'
 
 try:
@@ -54,7 +54,7 @@ def send_low_stock_digest(variants):
     for _, admin_email in settings.ADMINS:
         _send(
             'low_stock_digest',
-            subject=f'Low stock alert — {len(variants)} item(s) — E LINK',
+            subject=f'Low stock alert — {len(variants)} item(s) — Banan Store',
             to_email=admin_email,
             context={'variants': variants, 'dashboard_url': dashboard_url},
         )
@@ -66,7 +66,7 @@ def send_back_in_stock(subscription):
 
     _send(
         'back_in_stock',
-        subject=f'{product.name} is back in stock — E LINK',
+        subject=f'{product.name} is back in stock — Banan Store',
         to_email=subscription.email,
         context={'variant': subscription.variant, 'product': product, 'product_url': product_url},
     )

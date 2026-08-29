@@ -14,7 +14,7 @@ def verify_totp(secret, code):
 
 
 def provisioning_uri(user, secret):
-    return pyotp.TOTP(secret).provisioning_uri(name=user.email, issuer_name='E LINK')
+    return pyotp.TOTP(secret).provisioning_uri(name=user.email, issuer_name='Banan Store')
 
 
 def qr_data_uri(data):

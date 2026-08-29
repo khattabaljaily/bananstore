@@ -5,27 +5,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}E LINK{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}Shop everything you need at E LINK — electronics, apparel, home, beauty and more, with cash on delivery, card, or digital wallet checkout.{% endblock %}">
+  <title>{% block title %}Banan Store{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Shop everything you need at Banan Store — electronics, apparel, home, beauty and more, with cash on delivery, card, or digital wallet checkout.{% endblock %}">
   <link rel="canonical" href="{% block canonical_url %}{{ request.build_absolute_uri }}{% endblock %}">
 
-  <meta property="og:site_name" content="E LINK">
+  <meta property="og:site_name" content="Banan Store">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-  <meta property="og:title" content="{% block og_title %}E LINK{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}Shop everything you need at E LINK — electronics, apparel, home, beauty and more, with cash on delivery, card, or digital wallet checkout.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}Banan Store{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Shop everything you need at Banan Store — electronics, apparel, home, beauty and more, with cash on delivery, card, or digital wallet checkout.{% endblock %}">
   <meta property="og:url" content="{{ request.build_absolute_uri }}">
-  <meta property="og:image" content="{% block og_image %}{% static 'img/logo/765824.png' %}{% endblock %}">
+  <meta property="og:image" content="{% block og_image %}{% static 'img/logo/banan_icon.png' %}{% endblock %}">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="{% static 'img/logo/765824.png' %}">
+  <link rel="icon" href="{% static 'img/logo/banan_icon.png' %}">
   <link rel="apple-touch-icon" sizes="152x152" href="{% static 'img/icons/icon-152x152.png' %}">
   <link rel="apple-touch-icon" sizes="192x192" href="{% static 'img/icons/icon-192x192.png' %}">
   <link rel="manifest" href="/manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="E LINK">
-  <meta name="theme-color" content="#0fb07e">
+  <meta name="apple-mobile-web-app-title" content="Banan Store">
+  <meta name="theme-color" content="#f6a803">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,9 +34,9 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "E LINK",
+    "name": "Banan Store",
     "url": "{{ request.scheme }}://{{ request.get_host }}/",
-    "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo/765824.png' %}"
+    "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo/banan_icon.png' %}"
   }
   </script>
   {% block extra_head %}{% endblock %}
@@ -45,8 +45,8 @@
   <header class="site-header">
     <div class="container site-header__bar">
       <a href="{% url 'products:list' %}" class="brand">
-        <img src="{% static 'img/logo/765824.png' %}" alt="E LINK" class="brand__logo">
-        <span class="brand__name">E LINK</span>
+        <img src="{% static 'img/logo/banan_icon.png' %}" alt="Banan Store" class="brand__logo">
+        <span class="brand__name">Banan Store</span>
       </a>
 
       <div class="site-nav" id="site-nav">
@@ -134,8 +134,8 @@
     <div class="container site-footer__top">
       <div class="site-footer__brand">
         <a href="{% url 'products:list' %}" class="brand">
-          <img src="{% static 'img/logo/765824.png' %}" alt="E LINK" class="brand__logo">
-          <span class="brand__name">E LINK</span>
+          <img src="{% static 'img/logo/banan_icon_white.png' %}" alt="Banan Store" class="brand__logo">
+          <span class="brand__name">Banan Store</span>
         </a>
         <p class="site-footer__tagline">Everything you need, one link away — shop online and pay your way: cash on delivery, card, or digital wallet.</p>
       </div>
@@ -180,7 +180,7 @@
     </div>
 
     <div class="container site-footer__bottom">
-      <span>&copy; {% now "Y" %} E LINK. All rights reserved.</span>
+      <span>&copy; {% now "Y" %} Banan Store. All rights reserved.</span>
       <span>Multiple payment options — Cash on Delivery ready now</span>
     </div>
   </footer>

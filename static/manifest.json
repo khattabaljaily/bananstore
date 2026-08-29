@@ -1,13 +1,13 @@
 {
-  "name": "E LINK",
-  "short_name": "E LINK",
-  "description": "Shop everything you need at E LINK — electronics, apparel, home, beauty and more, with cash on delivery, card, or digital wallet checkout.",
+  "name": "Banan Store",
+  "short_name": "Banan Store",
+  "description": "Shop everything you need at Banan Store — electronics, apparel, home, beauty and more, with cash on delivery, card, or digital wallet checkout.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#f5f8f8",
-  "theme_color": "#0fb07e",
+  "theme_color": "#f6a803",
   "lang": "en",
   "categories": ["shopping", "business"],
   "icons": [

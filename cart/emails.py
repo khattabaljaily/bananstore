@@ -9,7 +9,7 @@ from django.urls import reverse
 
 logger = logging.getLogger(__name__)
 
-LOGO_PATH = settings.BASE_DIR / 'static' / 'img' / 'logo' / '765824.png'
+LOGO_PATH = settings.BASE_DIR / 'static' / 'img' / 'logo' / 'banan_icon.png'
 LOGO_CID = 'elink-logo'
 
 try:
@@ -53,7 +53,7 @@ def send_abandoned_cart_reminder(cart):
 
     _send(
         'abandoned_cart_reminder',
-        subject="You left something in your cart — E LINK",
+        subject="You left something in your cart — Banan Store",
         to_email=cart.user.email,
         context={
             'user': cart.user,

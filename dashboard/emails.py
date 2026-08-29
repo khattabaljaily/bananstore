@@ -9,7 +9,7 @@ from django.urls import reverse
 
 logger = logging.getLogger(__name__)
 
-LOGO_PATH = settings.BASE_DIR / 'static' / 'img' / 'logo' / '765824.png'
+LOGO_PATH = settings.BASE_DIR / 'static' / 'img' / 'logo' / 'banan_icon.png'
 LOGO_CID = 'elink-logo'
 
 try:

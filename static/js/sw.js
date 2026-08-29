@@ -8,7 +8,7 @@ const SHELL = [
   '/static/js/confirm-modal.js',
   '/static/js/nav.js',
   '/static/js/pwa-install.js',
-  '/static/img/logo/765824.png',
+  '/static/img/logo/banan_icon.png',
   '/static/img/icons/icon-192x192.png',
 ];
 

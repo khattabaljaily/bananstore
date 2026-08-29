@@ -18,4 +18,4 @@ Shipping to:
 View your order: {{ order_url }}
 
 Questions? Contact support@elinkonline.com
-E LINK · Qatar
+Banan Store · Qatar

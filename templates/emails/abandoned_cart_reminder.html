@@ -3,7 +3,7 @@
 {% block subject %}You left something in your cart{% endblock %}
 
 {% block content %}
-<p style="margin:0 0 4px; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:800; font-size:22px; color:#06283d;">Hi {{ user.get_full_name|default:user.username }},</p>
+<p style="margin:0 0 4px; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:800; font-size:22px; color:#0d0d0d;">Hi {{ user.get_full_name|default:user.username }},</p>
 <p style="margin:0 0 24px; color:#62787a;">You left a few items in your cart. They're still saved and ready when you are.</p>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e7edec; border-bottom:1px solid #e7edec; margin-bottom:24px;">
@@ -20,8 +20,8 @@
 
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto;">
   <tr>
-    <td style="border-radius:8px; background-color:#0fb07e;">
-      <a href="{{ cart_url }}" style="display:inline-block; padding:12px 28px; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; font-size:14px; color:#ffffff; text-decoration:none;">Complete your order</a>
+    <td style="border-radius:8px; background-color:#f6a803;">
+      <a href="{{ cart_url }}" style="display:inline-block; padding:12px 28px; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; font-size:14px; color:#0d0d0d; text-decoration:none;">Complete your order</a>
     </td>
   </tr>
 </table>

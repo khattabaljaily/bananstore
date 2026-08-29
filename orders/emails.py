@@ -11,7 +11,7 @@ from payments.registry import get_gateway
 
 logger = logging.getLogger(__name__)
 
-LOGO_PATH = settings.BASE_DIR / 'static' / 'img' / 'logo' / '765824.png'
+LOGO_PATH = settings.BASE_DIR / 'static' / 'img' / 'logo' / 'banan_icon.png'
 LOGO_CID = 'elink-logo'
 
 try:
@@ -22,7 +22,7 @@ except FileNotFoundError:
 
 STATUS_COLORS = {
     'pending': '#62787a',
-    'processing': '#0f4c5c',
+    'processing': '#2b2b2b',
     'shipped': '#fcb503',
     'delivered': '#0fb07e',
     'cancelled': '#e0473a',
@@ -36,7 +36,7 @@ STATUS_MESSAGES = {
 }
 
 RETURN_STATUS_COLORS = {
-    'pending': '#0f4c5c',
+    'pending': '#2b2b2b',
     'approved': '#0fb07e',
     'rejected': '#e0473a',
     'completed': '#29c94f',
@@ -78,7 +78,7 @@ def send_new_order_admin_alert(request, order):
     for _, admin_email in settings.ADMINS:
         _send(
             request, 'new_order_admin_alert',
-            subject=f'New order #{order.id} — QAR {order.total} — E LINK',
+            subject=f'New order #{order.id} — QAR {order.total} — Banan Store',
             to_email=admin_email,
             context={
                 'order': order,
@@ -94,7 +94,7 @@ def send_order_confirmation(request, order):
 
     _send(
         request, 'order_confirmation',
-        subject=f'Order #{order.id} confirmed — E LINK',
+        subject=f'Order #{order.id} confirmed — Banan Store',
         to_email=order.email,
         context={
             'order': order,
@@ -110,12 +110,12 @@ def send_order_status_update(request, order):
 
     _send(
         request, 'order_status_update',
-        subject=f'Order #{order.id} — {order.get_status_display()} — E LINK',
+        subject=f'Order #{order.id} — {order.get_status_display()} — Banan Store',
         to_email=order.email,
         context={
             'order': order,
             'order_url': order_url,
-            'status_color': STATUS_COLORS.get(order.status, '#0f4c5c'),
+            'status_color': STATUS_COLORS.get(order.status, '#2b2b2b'),
             'status_message': STATUS_MESSAGES.get(order.status, 'Your order status has changed.'),
         },
     )
@@ -127,7 +127,7 @@ def send_return_request_received(request, return_request):
 
     _send(
         request, 'return_request_received',
-        subject=f'Return request received — Order #{order.id} — E LINK',
+        subject=f'Return request received — Order #{order.id} — Banan Store',
         to_email=order.email,
         context={
             'order': order,
@@ -143,12 +143,12 @@ def send_return_request_status_update(request, return_request):
 
     _send(
         request, 'return_request_status_update',
-        subject=f'Return request update — Order #{order.id} — E LINK',
+        subject=f'Return request update — Order #{order.id} — Banan Store',
         to_email=order.email,
         context={
             'order': order,
             'return_request': return_request,
             'order_url': order_url,
-            'status_color': RETURN_STATUS_COLORS.get(return_request.status, '#0f4c5c'),
+            'status_color': RETURN_STATUS_COLORS.get(return_request.status, '#2b2b2b'),
         },
     )
