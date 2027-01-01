@@ -14,6 +14,8 @@
         <h2 style="font-size:1.05rem">Shipping details</h2>
         <form method="post" novalidate>
           {% csrf_token %}
+          {% include "accounts/_trap.html" %}
+          {% for error in form.non_field_errors %}<p class="form-errors">{{ error }}</p>{% endfor %}
           <div class="form-row">
             <div class="form-group">
               <label for="{{ form.full_name.id_for_label }}">Full name</label>

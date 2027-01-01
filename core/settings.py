@@ -3,6 +3,7 @@ Django settings for core project.
 """
 
 import json
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -100,6 +101,21 @@ DATABASES = {
 
 if DATABASES['default']['ENGINE'].endswith('sqlite3'):
     DATABASES['default']['NAME'] = BASE_DIR / DATABASES['default']['NAME']
+
+
+# Cache. "counters" holds the limits on sign-ups and account e-mails (accounts.throttle): in files, so every worker sees the
+# same count. The folder must be writable by the web server's user.
+
+CACHES = {
+    'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'},
+    'counters': {
+        'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+        'LOCATION': secrets.get('COUNTERS_DIR', str(BASE_DIR / 'counters')),
+        'OPTIONS': {'MAX_ENTRIES': 20000},
+    },
+}
+if 'test' in sys.argv[1:2]:
+    CACHES['counters'] = {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache', 'LOCATION': 'counters'}
 
 
 # Custom user model

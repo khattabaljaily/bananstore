@@ -21,6 +21,7 @@ from django.views.generic import CreateView
 from orders.models import Order
 from products.models import Wishlist
 
+from . import throttle
 from .emails import send_email_verification
 from .forms import AccountPasswordResetForm, EmailOrUsernameAuthenticationForm, ProfileForm, RegisterForm
 from .models import User
@@ -31,6 +32,12 @@ PENDING_2FA_SESSION_KEY = 'pending_2fa_user_id'
 PENDING_2FA_ATTEMPTS_KEY = 'pending_2fa_attempts'
 PENDING_TOTP_SECRET_SESSION_KEY = 'pending_totp_secret'
 MAX_2FA_ATTEMPTS = 5
+
+# Per hour. They keep robots from opening accounts and from flooding a mailbox with our messages.
+SIGNUPS_PER_VISITOR = 5
+VERIFICATIONS_PER_USER = 3
+RESETS_PER_EMAIL = 3
+RESETS_PER_VISITOR = 20
 
 
 class AccountLoginView(LoginView):
@@ -100,6 +107,9 @@ class RegisterView(CreateView):
     success_url = reverse_lazy('products:list')
 
     def form_valid(self, form):
+        if throttle.over('signup', throttle.address(self.request), SIGNUPS_PER_VISITOR):
+            form.add_error(None, 'Too many attempts. Please try again in an hour.')
+            return self.render_to_response(self.get_context_data(form=form), status=429)
         response = super().form_valid(form)
         login(self.request, self.object, backend='accounts.backends.EmailOrUsernameBackend')
         _send_verification_email(self.request, self.object)
@@ -128,8 +138,11 @@ def verify_email(request, uidb64, token):
 @login_required
 def resend_verification(request):
     if request.method == 'POST' and not request.user.is_email_verified:
-        _send_verification_email(request, request.user)
-        messages.success(request, 'Verification email sent.')
+        if throttle.over('verify-mail', request.user.pk, VERIFICATIONS_PER_USER):
+            messages.error(request, 'Too many attempts. Please try again in an hour.')
+        else:
+            _send_verification_email(request, request.user)
+            messages.success(request, 'Verification email sent.')
     return redirect('accounts:profile')
 
 
@@ -149,7 +162,11 @@ class AccountPasswordResetView(PasswordResetView):
     success_url = reverse_lazy('accounts:password_reset_done')
 
     def form_valid(self, form):
-        form.save(request=self.request)
+        # Over the limit nothing is sent, and the page looks the same: it never says whether an account exists.
+        by_email = throttle.over('reset-mail', form.cleaned_data['email'], RESETS_PER_EMAIL)
+        by_visitor = throttle.over('reset-visitor', throttle.address(self.request), RESETS_PER_VISITOR)
+        if not (by_email or by_visitor):
+            form.save(request=self.request)
         return super(PasswordResetView, self).form_valid(form)
 
 

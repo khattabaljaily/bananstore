@@ -1,4 +1,4 @@
-Hi {{ user.get_full_name|default:user.username }},
+Hi,
 
 Thanks for creating an Banan Store account. Please confirm your email address to finish setting up your account.
 

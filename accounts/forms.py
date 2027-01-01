@@ -6,11 +6,12 @@ from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from django.utils.text import slugify
 
+from . import antibot
 from .emails import send_password_reset
 from .models import User
 
 
-class RegisterForm(UserCreationForm):
+class RegisterForm(antibot.AntiBotMixin, UserCreationForm):
     privacy_consent = forms.BooleanField(
         required=True,
         label='I agree to the Privacy Policy and consent to my data being stored and used as described there.',
@@ -45,6 +46,19 @@ class ProfileForm(forms.ModelForm):
         widgets = {
             'address': forms.Textarea(attrs={'rows': 3}),
         }
+
+    # These appear in the e-mails we send, so they must not carry an advert.
+    def clean_first_name(self):
+        return antibot.clean_changed_name(self, 'first_name')
+
+    def clean_last_name(self):
+        return antibot.clean_changed_name(self, 'last_name')
+
+    def clean_username(self):
+        username = self.cleaned_data['username']
+        if 'username' in self.changed_data and antibot.LINK.search(username):
+            raise forms.ValidationError('Enter your name only, without links or symbols.')
+        return username
 
 
 class EmailOrUsernameAuthenticationForm(AuthenticationForm):

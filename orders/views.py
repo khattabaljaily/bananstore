@@ -1,11 +1,15 @@
+import ipaddress
 import logging
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
+from accounts import throttle
+from accounts.geoip import get_client_ip
 from cart.utils import get_cart
 from coupons.services import CouponError, calculate_discount, get_valid_coupon_for_cart, redeem_coupon_for_order
 from payments.gateways import PaymentGatewayError
@@ -30,6 +34,27 @@ class InsufficientStockError(Exception):
         super().__init__(product_name)
 
 
+# Per hour, and wide on purpose: a whole neighbourhood can share one mobile network address.
+ORDERS_PER_VISITOR = 20
+ORDERS_PER_EMAIL = 10
+
+
+def _too_many_orders(request, form):
+    """Robots must not empty the stock or flood a mailbox. A visitor whose real address is unknown (a proxy that does not pass it)
+    is not counted by address, or all the shop's customers would share one count."""
+    ip = get_client_ip(request)
+    try:
+        known = ipaddress.ip_address(ip or '').is_global
+    except ValueError:
+        known = False
+    by_visitor = known and throttle.over('order-visitor', throttle.address(request), ORDERS_PER_VISITOR)
+    by_email = throttle.over('order-mail', form.cleaned_data['email'], ORDERS_PER_EMAIL)
+    if by_visitor or by_email:
+        form.add_error(None, ValidationError('Too many orders in a short time. Please try again in an hour or contact us.', code='limit'))
+        return True
+    return False
+
+
 def checkout(request):
     cart = get_cart(request)
 
@@ -49,7 +74,7 @@ def checkout(request):
 
     if request.method == 'POST':
         form = CheckoutForm(request.POST, initial=initial)
-        if form.is_valid():
+        if form.is_valid() and not _too_many_orders(request, form):
             try:
                 with transaction.atomic():
                     order = form.save(commit=False)
@@ -123,7 +148,7 @@ def checkout(request):
         'coupon': coupon,
         'discount_amount': discount,
         'total_after_discount': cart.total_price - discount,
-    })
+    }, status=429 if form.has_error('__all__', code='limit') else 200)
 
 
 def confirmation(request, token):

@@ -1,7 +1,10 @@
+import re
 from datetime import timedelta
 
 from django import forms
 from django.utils import timezone
+
+from accounts import antibot
 
 from .models import Order, ReturnRequest
 
@@ -31,6 +34,34 @@ class CheckoutForm(forms.ModelForm):
         widgets = {
             'address': forms.Textarea(attrs={'rows': 3}),
         }
+
+    # The order e-mails go to whatever address was typed and repeat these fields, so none of them may carry an advert. The name is
+    # judged more gently than at sign-up: a real order must not be lost over a symbol.
+    def clean_full_name(self):
+        name = self.cleaned_data['full_name']
+        if antibot.has_link(name) or re.search(r'\d{5}', name):
+            raise forms.ValidationError('Enter your name only, without links or phone numbers.')
+        return name
+
+    def _without_link(self, field):
+        if antibot.has_link(self.cleaned_data[field]):
+            raise forms.ValidationError('Please remove the link. A Google Maps link is welcome in the address.')
+        return self.cleaned_data[field]
+
+    def clean_address(self):
+        return self._without_link('address')
+
+    def clean_city(self):
+        return self._without_link('city')
+
+    def clean_phone(self):
+        return self._without_link('phone')
+
+    def clean(self):
+        cleaned = super().clean()
+        if self.data.get('website'):        # the hidden field of accounts/_trap.html: only robots fill it
+            raise forms.ValidationError('The form could not be sent. Please try again.', code='robot')
+        return cleaned
 
     def clean_payment_method(self):
         method = self.cleaned_data['payment_method']
